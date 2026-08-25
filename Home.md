@@ -1,6 +1,6 @@
 # Hooray
 
-Hooray is a Rust security-analysis and policy-enforcement platform for projects, CycloneDX SBOMs, archives, OCI layouts, and container image archives. It combines software-composition analysis, focused source and infrastructure checks, deterministic policy decisions, reports, history, an authenticated HTTP API, and persistent monitoring.
+Hooray is a Rust security-analysis and policy-enforcement platform for projects, CycloneDX and SPDX 2.x SBOMs, archives, OCI layouts, and container image archives. It combines software-composition analysis, focused source and infrastructure checks, deterministic policy decisions, reports, history, an authenticated HTTP API, and persistent monitoring.
 
 ## Start here
 

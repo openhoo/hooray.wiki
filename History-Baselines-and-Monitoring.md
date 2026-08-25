@@ -39,6 +39,18 @@ Due alert events are claimed atomically in an SQLite immediate transaction befor
 
 Continuous mode survives transient cycle failures and applies bounded backoff rather than terminating the daemon. Individual target failures are rescheduled.
 
-## Registration boundary
+## Target registration
 
-The current CLI does not provide a monitor-target registration command. Targets must be provisioned through the supported persistence/application integration layer. This limitation is intentional and must be accounted for operationally.
+Targets register through the CLI so future monitor cycles watch them:
+
+```bash
+hooray monitor targets add webapp --source ./webapp --interval-seconds 300
+hooray monitor targets list --limit 50 --offset 0
+hooray monitor targets remove webapp
+```
+
+`add` requires a target ID, source, and interval in seconds; `list` paginates registered targets; `remove` deletes a target together with its queued events. Provisioning directly through the supported persistence/application integration layer remains valid.
+
+## Alert delivery
+
+The CLI notifier emits JSON alert events to standard error by default. Passing `--webhook-url URL` together with `--webhook-secret-env VAR` switches delivery to an HTTPS-only webhook signed with the shared integration HMAC scheme. The secret resolves from the named environment variable before the loop starts and never appears in errors or logs; the two flags are required as a pair, and omitting both keeps standard-error delivery. Webhook failures use the existing bounded backoff and dead-letter behavior.

@@ -16,6 +16,13 @@ rules:
     selectors:
       minimum_severity: critical
       scopes: [runtime]
+  - id: deny-unfixed-cves
+    priority: 90
+    outcome: deny
+    reason: Known CVEs without available fixes block release
+    selectors:
+      cves: [CVE-2026-1234]
+      fix_available: false
   - id: allow-mit
     priority: 50
     outcome: allow
@@ -45,8 +52,10 @@ Rules can match conjunctively on:
 - risk-score ranges;
 - dependency scopes;
 - package-URL globs;
-- rule-ID and advisory-ID globs; and
-- exact license expressions.
+- rule-ID and advisory-ID globs;
+- exact license expressions;
+- fix availability; and
+- exact CVE or advisory identifiers matched against advisory IDs and aliases.
 
 Rules are ordered by descending priority and then stable rule ID. Outcomes are `allow`, `warn`, and `deny`; `default_outcome` applies when no rule matches.
 
@@ -57,6 +66,7 @@ Rules are ordered by descending priority and then stable rule ID. Outcomes are `
 ## Exceptions
 
 Every exception requires an ID, owner, reason, ticket, RFC 3339 expiration, and at least one exact selector. Exception selectors do not accept globs. An exception applies only when every populated selector matches the finding and selected policy decision. Expiration is strict; an exception at its expiry instant is expired.
+A secret finding can be pinned exactly by the SHA-256 fingerprint recorded in its evidence.
 
 Use compensating controls to record temporary defenses, not as a substitute for selectors or expiry.
 

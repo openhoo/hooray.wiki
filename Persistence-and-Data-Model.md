@@ -14,7 +14,7 @@ The initial schema defines normalized records for:
 - audit events; and
 - retention events.
 
-Monitor targets, cursors, and delivery events are managed by the store/runtime monitor persistence layer. Do not infer their physical schema solely from `migrations/001_init.sql`.
+Monitor targets, cursors, and delivery events are managed by the store/runtime monitor persistence layer; the `hooray monitor targets add|list|remove` subcommands register and manage watch entries on top of it. Do not infer their physical schema solely from `migrations/001_init.sql`.
 
 ## Integrity
 

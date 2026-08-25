@@ -28,7 +28,7 @@ hooray scan auto input.tar --format yaml
 Kinds:
 
 - `project`: supported manifests and lockfiles in a directory.
-- `sbom`: CycloneDX JSON.
+- `sbom`: CycloneDX JSON or SPDX 2.x JSON detected by its `spdxVersion` key.
 - `artifact`: bounded ZIP or TAR input.
 - `container`: OCI layout or OCI/Docker image archive.
 - `auto`: bounded input detection.
@@ -59,9 +59,15 @@ hooray serve
 hooray serve --once
 hooray monitor
 hooray monitor --once
+hooray monitor targets add webapp --source ./webapp --interval-seconds 300
+hooray monitor targets list
+hooray monitor targets remove webapp
+hooray monitor --once --webhook-url https://hooks.example/hooray --webhook-secret-env HOORAY_WEBHOOK_SECRET
 ```
 
 `serve` uses the configured bind address, authentication, limits, database, policy, and OSV settings. `monitor --once` executes one due cycle; continuous mode keeps polling and applies bounded backoff after transient failures.
+
+`monitor targets add TARGET_ID --source SOURCE --interval-seconds SECONDS` registers a target so future cycles watch it; `list` paginates registered targets; `remove` deletes a target together with its queued events. Passing `--webhook-url` together with `--webhook-secret-env` switches alert delivery from standard error to an HTTPS-only webhook signed with the shared integration HMAC scheme; the secret comes from the named environment variable and the two flags are required as a pair.
 
 ## Integration templates
 
@@ -69,6 +75,7 @@ hooray monitor --once
 hooray integrations generate pre-commit
 hooray integrations generate github-actions
 hooray integrations generate gitlab-ci
+hooray integrations generate gitlab-security
 ```
 
 Generated commands use `hooray scan project .`. The repository also publishes `.pre-commit-hooks.yaml` with hook ID `hooray`.

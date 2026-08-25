@@ -4,6 +4,7 @@
 
 - **No built-in TLS:** the API serves HTTP. Use a trusted reverse proxy for TLS and network access control.
 - **Authentication:** non-loopback API binds require a configured SHA-256 bearer-token digest.
+- **Webhook notifier:** monitor webhooks require HTTPS destinations and are signed with the shared integration HMAC scheme; secrets resolve from named environment variables and never appear in errors or logs.
 - **Focused SAST:** rules are syntax-aware and language-scoped, but Hooray is not a compiler-complete interprocedural data-flow engine.
 - **Malware:** exact digest matching requires an externally supplied signature set. The CLI does not ship an active malware feed by default.
 - **License analysis:** detection is evidence, not legal advice.
@@ -35,7 +36,7 @@ All renderers stop at 64 MiB. Narrow findings, select a streaming-friendly forma
 
 ### Monitor does not start scanning
 
-The CLI currently has no target-registration command. Verify targets were provisioned through the application/store integration and are due. Inspect persisted retry/dead-letter state and notifier errors.
+Register targets with `hooray monitor targets add TARGET_ID --source SOURCE --interval-seconds SECONDS` and check due state with `monitor targets list`. Verify webhook delivery reaches an HTTPS endpoint with a resolvable, non-empty secret environment variable when `--webhook-url`/`--webhook-secret-env` are set. Inspect persisted retry/dead-letter state and notifier errors.
 
 ### Policy unexpectedly denies
 

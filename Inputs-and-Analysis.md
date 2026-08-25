@@ -2,7 +2,7 @@
 
 ## Project inputs
 
-Hooray builds normalized inventories from supported ecosystem files, including Cargo, npm, Python requirements, Go modules, and NuGet assets. It preserves package URLs, versions, scopes, provenance, locations, checksums, licenses, and dependency edges when the source format provides them.
+Hooray builds normalized inventories from supported ecosystem files, including Cargo, npm, Yarn, pnpm, pip, Poetry, Pipenv, Ruby gems, Go modules, Swift packages, Dart packages, CocoaPods, PHP Composer, Conda environments, Helm chart dependencies, and NuGet assets. It preserves package URLs, versions, scopes, provenance, locations, checksums, licenses, and dependency edges when the source format provides them.
 
 Important parsing behavior:
 
@@ -12,7 +12,7 @@ Important parsing behavior:
 
 ## SBOM inputs
 
-CycloneDX JSON is validated and normalized. Component license choices, SPDX expressions, dependency relationships, duplicate package URLs, metadata roots, scopes, and optional fields are preserved or rejected deterministically when contradictory.
+CycloneDX JSON is validated and normalized. Component license choices, SPDX expressions, dependency relationships, duplicate package URLs, metadata roots, scopes, and optional fields are preserved or rejected deterministically when contradictory. SPDX 2.x JSON documents are detected by a top-level `spdxVersion` key and routed through the same normalized inventory flow; unsupported SPDX versions fail closed.
 
 ## Archives and containers
 
@@ -26,7 +26,7 @@ No archive member or container command is executed.
 - License findings for valid, invalid, missing, and recognized file-based evidence.
 - Secret patterns and high-entropy contextual assignments with redacted evidence.
 - Focused SAST rules for supported language families.
-- Terraform, Dockerfile, Kubernetes, and CloudFormation checks.
+- Terraform, Dockerfile, Kubernetes, CloudFormation, and service-config checks covering nginx/Apache TLS and server-token directives, PostgreSQL `pg_hba.conf`/`postgresql.conf`, Redis, and `sshd_config`.
 - Exact malware digest matches when a signature database is supplied, plus conservative archive/polyglot indicators.
 - Operational-risk findings derived only from explicit provenance evidence.
 

@@ -14,6 +14,10 @@ The CLI accepts:
 - `spdx`
 - `gitlab-code-quality`
 - `json-lines`
+- `csv`
+- `gitlab-sarif`
+- `gitlab-cyclonedx`
+- `gitlab-artifacts`
 
 ```bash
 hooray scan project . --format sarif --output hooray.sarif
@@ -31,8 +35,9 @@ Canonical reports use format version `1.0.0` and embed the native scan schema ve
 - SPDX 2.3 JSON with deterministic collision-resistant SPDX element IDs.
 - GitLab Code Quality JSON.
 - JSON Lines for streaming one canonical finding per line.
+- RFC 4180 CSV with fixed finding-row columns from `stable_finding_id` through `first_location_path`.
 
-Hooray does not currently advertise a GitLab dependency-scanning artifact. The generated GitLab template emits the supported Code Quality format.
+GitLab-specific values feed Code Quality, SARIF security ingestion, and CycloneDX dependency ingestion; `gitlab-artifacts` publishes all five GitLab artifacts as one atomic directory bundle.
 
 ## Generated CI templates
 
@@ -46,7 +51,7 @@ Generated templates invoke the current clean-cut CLI (`hooray scan project .`) a
 
 ## Programmatic payloads
 
-The library can produce bounded payloads for GitHub checks, GitLab Code Quality, Slack, VS Code/LSP diagnostics, and pull-request gates. New denied findings can block a PR without treating unchanged historical findings as new.
+The library can produce bounded payloads for GitHub checks, GitLab Code Quality, Slack, VS Code/LSP diagnostics, pull-request gates, and Jira create-issue payloads with escaped wiki markup and capped finding lists. New denied findings can block a PR without treating unchanged historical findings as new.
 
 Signed webhooks require HTTPS destinations, bounded event names and payloads, and a secret between 16 and 4096 bytes. Signatures are deterministic and domain separated; comparison is constant time.
 
